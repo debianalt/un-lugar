@@ -615,8 +615,8 @@
           "date": "2026-11-22",
           "commit": "451dce0",
           "change": {
-            "en": "\"The flood simulation\" became \"the bathtub\": it is a terrain analysis, not a hydrological model.",
-            "es": "«La simulación de crecida» pasó a ser «la bañera»: es un análisis de terreno, no un modelo hidrológico."
+            "en": "\"The flood simulation\" became \"the bathtub\": it is a terrain analysis, not a hydraulic model.",
+            "es": "«La simulación de crecida» pasó a ser «la bañera»: es un análisis de terreno, no un modelo hidráulico."
           },
           "by": "author"
         }
@@ -675,8 +675,8 @@
           "date": "2026-11-22",
           "commit": "451dce0",
           "change": {
-            "en": "\"The flood simulation\" became \"the bathtub\": it is a terrain analysis, not a hydrological model.",
-            "es": "«La simulación de crecida» pasó a ser «la bañera»: es un análisis de terreno, no un modelo hidrológico."
+            "en": "\"The flood simulation\" became \"the bathtub\": it is a terrain analysis, not a hydraulic model.",
+            "es": "«La simulación de crecida» pasó a ser «la bañera»: es un análisis de terreno, no un modelo hidráulico."
           },
           "by": "author"
         },
@@ -744,8 +744,8 @@
           "date": "2026-11-22",
           "commit": "451dce0",
           "change": {
-            "en": "\"The flood simulation\" became \"the bathtub\": it is a terrain analysis, not a hydrological model.",
-            "es": "«La simulación de crecida» pasó a ser «la bañera»: es un análisis de terreno, no un modelo hidrológico."
+            "en": "\"The flood simulation\" became \"the bathtub\": it is a terrain analysis, not a hydraulic model.",
+            "es": "«La simulación de crecida» pasó a ser «la bañera»: es un análisis de terreno, no un modelo hidráulico."
           },
           "by": "author"
         }
