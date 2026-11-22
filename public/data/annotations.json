@@ -613,7 +613,7 @@
         },
         {
           "date": "2026-11-22",
-          "commit": "PENDING",
+          "commit": "451dce0",
           "change": {
             "en": "\"The flood simulation\" became \"the bathtub\": it is a terrain analysis, not a hydrological model.",
             "es": "«La simulación de crecida» pasó a ser «la bañera»: es un análisis de terreno, no un modelo hidrológico."
@@ -673,7 +673,7 @@
         },
         {
           "date": "2026-11-22",
-          "commit": "PENDING",
+          "commit": "451dce0",
           "change": {
             "en": "\"The flood simulation\" became \"the bathtub\": it is a terrain analysis, not a hydrological model.",
             "es": "«La simulación de crecida» pasó a ser «la bañera»: es un análisis de terreno, no un modelo hidrológico."
@@ -682,7 +682,7 @@
         },
         {
           "date": "2026-11-22",
-          "commit": "PENDING",
+          "commit": "451dce0",
           "change": {
             "en": "The 15 m figure predated the 2 m shift; the note now says both.",
             "es": "El dato de 15 m era previo al corrimiento de 2 m; la nota dice ahora las dos cosas."
@@ -742,7 +742,7 @@
         },
         {
           "date": "2026-11-22",
-          "commit": "PENDING",
+          "commit": "451dce0",
           "change": {
             "en": "\"The flood simulation\" became \"the bathtub\": it is a terrain analysis, not a hydrological model.",
             "es": "«La simulación de crecida» pasó a ser «la bañera»: es un análisis de terreno, no un modelo hidrológico."
