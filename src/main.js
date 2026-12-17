@@ -20,10 +20,10 @@ const BASE = import.meta.env.BASE_URL + 'data/';
 const ORDER = ['radar', 'relief', 'water', 'forest', 'empty', 'notes', 'region'];
 const REGION_BOX = [-63.5, -30.9, -53.4, -21.9];
 const REG = ['measured', 'interpreted', 'situated', 'speculated'];
-const COLOR = { measured: '#1f5ea2', interpreted: '#c56a1b', situated: '#7a5195', speculated: '#1c7b4c' };
-const DEM = { fabdem: ['#1f5ea2', ''], glo30: ['#c56a1b', '6 3'], aw3d30: ['#7a5195', '2 3'], merit: ['#1c7b4c', '9 3 2 3'] };
+const COLOR = { measured: '#1f5ea2', interpreted: '#17181a', situated: '#7a5195', speculated: '#1c7b4c' };
+const DEM = { fabdem: ['#1f5ea2', ''], glo30: ['#17181a', '6 3'], aw3d30: ['#7a5195', '2 3'], merit: ['#1c7b4c', '9 3 2 3'] };
 const RADAR_BOX = [-54.30, -27.40, -54.10, -27.20];
-const FOREST = { agree: '#a6caad', mixed: '#cfcfcf', crop: '#d9a441', forest: '#c56a1b' };
+const FOREST = { agree: '#a6caad', mixed: '#cfcfcf', crop: '#8f9297', forest: '#2f3135' };
 
 // Short horizontal dashes: the page's mark for knowledge that exists and is kept back by decision.
 function withheldPattern() {
@@ -255,7 +255,7 @@ function initMap() {
 function addRegion() {
   if (map.getSource('regionf') || !D.regionT) return;
   map.addSource('regionf', { type: 'geojson', data: BASE + 'region_forest.geojson' });
-  map.addLayer({ id: 'regionf', type: 'fill', source: 'regionf', paint: { 'fill-color': ['interpolate', ['linear'], ['get', 'f'], 0, '#f3efe6', 0.1, '#e3cc93', 0.25, '#c56a1b', 0.4, '#6b1d0c'], 'fill-opacity': 0.8, 'fill-outline-color': 'rgba(255,255,255,.25)' } }, 'frame');
+  map.addLayer({ id: 'regionf', type: 'fill', source: 'regionf', paint: { 'fill-color': ['interpolate', ['linear'], ['get', 'f'], 0, '#f4f4f5', 0.1, '#c2c4c8', 0.25, '#6e7176', 0.4, '#17181a'], 'fill-opacity': 0.8, 'fill-outline-color': 'rgba(255,255,255,.25)' } }, 'frame');
   map.addSource('gauges', { type: 'geojson', data: { type: 'FeatureCollection', features: D.regionT.stations.map((s) => ({ type: 'Feature', properties: { name: s.name, rises: s.rises, seen: s.rises_with_a_pass }, geometry: { type: 'Point', coordinates: [s.lon, s.lat] } })) } });
   map.addLayer({ id: 'gauges', type: 'circle', source: 'gauges', paint: { 'circle-radius': ['+', 4, ['*', 0.6, ['get', 'rises']]], 'circle-color': '#17181a', 'circle-stroke-color': '#fff', 'circle-stroke-width': 1.5 } });
   map.on('mousemove', 'regionf', (e) => { const p = e.features[0].properties; showTip(e.originalEvent, fill(T[lang].s.region.tipCell, { f: pct(p.f), n: nf(p.n) })); });
@@ -282,11 +282,11 @@ function legend(id) {
   L.dataset.id = id;
   const sw = (c, label, cls = '') => `<span><i class="sw ${cls}" style="background:${c}"></i>${label}</span>`;
   if (id === 'radar') L.innerHTML = `<b>${t.radar.legend}</b><div class="key"><span>${blank('unseen')}${fill(t.radar.unseen, { above: D.radar.passes_above_evacuation, years: D.radar.last_year - D.radar.first_year })}</span></div>`;
-  else if (id === 'relief') L.innerHTML = `<b>${t.relief.legend}</b><div class="grad" style="background:linear-gradient(90deg,#f7f4ec,#e3cc93,#c56a1b,#6b1d0c)"></div><div style="display:flex;justify-content:space-between"><span>0 m</span><span>8</span><span>16</span><span>30 m +</span></div>`;
+  else if (id === 'relief') L.innerHTML = `<b>${t.relief.legend}</b><div class="grad" style="background:linear-gradient(90deg,#f4f4f5,#c2c4c8,#6e7176,#17181a)"></div><div style="display:flex;justify-content:space-between"><span>0 m</span><span>8</span><span>16</span><span>30 m +</span></div>`;
   else if (id === 'water' && waterView === 'jrc') L.innerHTML = `<b>${t.water.legendJrc}</b><div class="grad" style="background:linear-gradient(90deg,#aec6dd,#4b81b9,#0b3c79)"></div><div style="display:flex;justify-content:space-between"><span>${t.water.lo}</span><span>${t.water.hi}</span></div>`;
-  else if (id === 'water') L.innerHTML = `<b>${t.water.legendModel}</b><div class="key">${sw('#4b81b9', t.water.seen)}${sw('#c56a1b', t.water.never)}</div>`;
+  else if (id === 'water') L.innerHTML = `<b>${t.water.legendModel}</b><div class="key">${sw('#4b81b9', t.water.seen)}${sw('#3d3f43', t.water.never)}</div>`;
   else if (id === 'forest') L.innerHTML = `<b>${t.forest.legend}</b><div class="key">${['agree', 'mixed', 'crop', 'forest'].map((k) => sw(FOREST[k], t.forest[k])).join('')}</div>`;
-  else if (id === 'region') L.innerHTML = `<b>${t.region.legend}</b><div class="grad" style="background:linear-gradient(90deg,#f3efe6,#e3cc93,#c56a1b,#6b1d0c)"></div><div style="display:flex;justify-content:space-between"><span>0</span><span>20</span><span>40${lang === 'es' ? ' %' : '%'} +</span></div><div class="key" style="margin-top:6px"><span><i class="sw" style="background:#17181a;border-radius:50%"></i>${t.region.gauge}</span></div>`;
+  else if (id === 'region') L.innerHTML = `<b>${t.region.legend}</b><div class="grad" style="background:linear-gradient(90deg,#f4f4f5,#c2c4c8,#6e7176,#17181a)"></div><div style="display:flex;justify-content:space-between"><span>0</span><span>20</span><span>40${lang === 'es' ? ' %' : '%'} +</span></div><div class="key" style="margin-top:6px"><span><i class="sw" style="background:#17181a;border-radius:50%"></i>${t.region.gauge}</span></div>`;
   else if (id === 'empty') L.innerHTML = `<div class="key"><span>${blank('withheld')}<b style="margin:0">${t.empty.legend}</b></span></div>`;
   else L.innerHTML = `<b>${t.notes.legend}</b><div class="key">${REG.map((k) => `<span>${shape(k)}${t.notes.reg[k]}: ${t.notes.regHelp[k]}</span>`).join('')}</div>`;
 }

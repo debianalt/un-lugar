@@ -36,7 +36,7 @@ const share = (m) => Math.max(0, Math.min(m, 21)) / 21;
 export const riverGain = (m) => 0.18 + 0.4 * share(m);            // loudness of the river layer
 export const riverCutoff = (m) => 350 * 2 ** (share(m) * 2.6);    // Hz: 350 at 0 m, about 2,100 at 21 m; small speakers carry little below that
 
-const SECONDS = 120, TOP_M = 21, DARK = '#0b0c0e', PALE = '#9fc2ee', LIT = '#ffd98a', MUTE = '#5d6168';
+const SECONDS = 120, TOP_M = 21, DARK = '#0b0c0e', PALE = '#9fc2ee', LIT = '#c4c7cc', MUTE = '#5d6168';
 let stopPrevious = null;   // the page is rebuilt when the language changes: the running sketch must stop first
 
 export function piece(DAILY, TT, lang, { h, fill, nf, day }) {

@@ -115,7 +115,7 @@ def relief():
             tr = src.window_transform(win)
     cube = np.stack(list(stack.values()))
     rng = np.nanmax(cube, axis=0) - np.nanmin(cube, axis=0)
-    rgb = ramp(np.clip(rng, 0, 30), [(0, (247, 244, 236)), (8, (227, 204, 147)), (16, (197, 106, 27)), (30, (107, 29, 12))])
+    rgb = ramp(np.clip(rng, 0, 30), [(0, (244, 244, 245)), (8, (194, 196, 200)), (16, (110, 113, 118)), (30, (23, 24, 26))])
     alpha = np.where(np.isfinite(rng), np.clip(60 + rng * 9, 60, 235), 0).astype('uint8')
     save_rgba(np.dstack([rgb, alpha]), 'relief_range.png')
 
@@ -177,7 +177,7 @@ def water():
         only_model = wet & ~seen
         rgba = np.zeros(wet.shape + (4,), dtype='uint8')
         rgba[wet & seen] = (75, 129, 185, 150)       # the satellite record has seen water here at least once
-        rgba[only_model] = (197, 106, 27, 215)       # reached by the calibrated model, never seen in 1984-2021
+        rgba[only_model] = (61, 63, 67, 215)       # reached by the calibrated model, never seen in 1984-2021
         save_rgba(rgba, f'water_model_{label}.png')
         stats[label] = {'height_m': h, 'reached_ha': r(wet.sum() * px_ha, 0), 'never_seen_by_jrc_ha': r(only_model.sum() * px_ha, 0),
                         'share_never_seen': r(only_model.sum() / max(wet.sum(), 1), 3)}

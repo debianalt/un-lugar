@@ -36,7 +36,7 @@ const TXT = {
   }
 };
 
-const BLUE = '#1f5ea2', ORANGE = '#c56a1b';
+const BLUE = '#1f5ea2', BAR = '#3d3f43';
 
 export function region(RT, RF, lang, { h, fill, nf, day, showTip, hideTip }) {
   const t = TXT[lang], frag = document.createDocumentFragment();
@@ -72,7 +72,7 @@ export function region(RT, RF, lang, { h, fill, nf, day, showTip, hideTip }) {
   // --- forest: one bar per province
   const prov = Object.entries(RF.by_province).sort((a, b) => b[1].about_forest_share - a[1].about_forest_share);
   const max = Math.max(...prov.map(([, v]) => v.about_forest_share));
-  const bars = prov.map(([name, v]) => `<tr><td class="nw">${name}</td><td style="width:55%"><div class="hbar"><i style="width:${(v.about_forest_share / max) * 100}%;background:${ORANGE}"></i></div></td><td class="n nw">${pct(v.about_forest_share, 1)}</td><td class="n nw">${nf(v.about_forest_ha)} ha</td></tr>`).join('');
+  const bars = prov.map(([name, v]) => `<tr><td class="nw">${name}</td><td style="width:55%"><div class="hbar"><i style="width:${(v.about_forest_share / max) * 100}%;background:${BAR}"></i></div></td><td class="n nw">${pct(v.about_forest_share, 1)}</td><td class="n nw">${nf(v.about_forest_ha)} ha</td></tr>`).join('');
   const topPair = RF.disagreements[0];
   const f2 = h('div', { class: 'figure' }, `<h3>${t.figF}</h3><p class="sub">${t.subF}</p><table><tbody>${bars}</tbody></table><p class="sub" style="margin:8px 0 0">${fill(t.srcF, { topHa: nf(topPair.ha), floodHa: nf(RF.mapbiomas_forest_forty_other.by_leading_mapbiomas_class.flooded_forest.ha) })}</p>`);
 
